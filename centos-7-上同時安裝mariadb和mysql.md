@@ -14,7 +14,7 @@ centos7 安裝mariadb 簡單帶過
 
 底下是接著安裝mysql8的過程
 
----------------------------------------------------
+---
 1. 到官網下載 mysql 
 https://downloads.mysql.com/archives/community/
 
@@ -46,7 +46,7 @@ https://downloads.mysql.com/archives/get/p/23/file/mysql-8.0.30-linux-glibc2.12-
 #sudo vi /opt/mysql/my.cnf
 
 my.cnf內容更改如下
--------------------
+---
 [mysqld]
 datadir=/opt/mysql/data
 basedir=/opt/mysql
