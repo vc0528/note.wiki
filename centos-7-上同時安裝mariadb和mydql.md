@@ -82,11 +82,12 @@ $bindir/mysqld_safe --defaults-file=/opt/mysql/my.cnf --datadir="$datadir" --pid
 
 #ln -s /opt/mysql/data/mysql.sock /tmp/mysql.sock
 
+執行mysql 8版本要指定路徑
 #/opt/mysql/bin/mysql -uroot -P 3307
 
-進去後就把root新增密碼
+進去後新增root密碼
 
-
+大功告成
 
 
 
