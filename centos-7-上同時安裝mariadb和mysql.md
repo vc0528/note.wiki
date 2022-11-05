@@ -73,6 +73,7 @@ my.cnf內容更改如下
 basedir= 和datadir= 內容原來是空的,加上路徑
 
 `basedir=/opt/mysql`
+
 `datadir=/opt/mysql/data`
 
 找到另一行,關於設定檔的位置
