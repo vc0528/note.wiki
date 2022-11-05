@@ -81,7 +81,7 @@ $bindir/mysqld_safe --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $oth
 
 加上my.cnf位置
 
-    $bindir/mysqld_safe --defaults-file=/opt/mysql/my.cnf --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $other_args >/dev/null &
+`$bindir/mysqld_safe --defaults-file=/opt/mysql/my.cnf --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $other_args >/dev/null &`
 
 
 
