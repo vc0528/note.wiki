@@ -15,5 +15,80 @@ centos7 安裝mariadb 簡單帶過
 底下是接著安裝mysql8的過程
 
 ---------------------------------------------------
+1. 到官網下載 mysql 
+https://downloads.mysql.com/archives/community/
+
+我是選擇8.0.30版本
+https://downloads.mysql.com/archives/get/p/23/file/mysql-8.0.30-linux-glibc2.12-x86_64.tar.xz
+
+#tar xvf mysql-8.0.30-linux-glibc2.12-x86_64.tar.xz
+
+#sudo mv mysql-8.0.30-linux-glibc2.12-x86_64.tar.xz /opt/mysql
+
+#sudo mk /opt/mysql/data
+
+資料庫位置/opt/mysql/data
+
+#sudo chmod -R 777 /opt/mysql/data
+
+資料庫初始化
+#/opt/mysql/bin/mysqld --initialize-insecure --basedir=/opt/mysql --datadir=/opt/mysql/data --user=root &
+
+看一下初始化的內容
+#ls -la /opt/mysql/data/
+
+變更擁有者
+
+#sudo chown -R mysql:mysql /opt/mysql
+
+#sudo cp /etc/my.cnf /opt/mysql/
+
+#sudo vi /opt/mysql/my.cnf
+
+my.cnf內容更改如下
+-------------------
+[mysqld]
+datadir=/opt/mysql/data
+basedir=/opt/mysql
+socket=/opt/mysql/data/mysql.sock
+port=3307
+
+symbolic-links=0
+
+[mysqld_safe]
+log-error=/opt/mysql/data/mysql.log
+pid-file=/opt/mysql/data/mysql.pid
+-------------------
+
+#sudo cp /opt/mysql/support-files/mysql.server /etc/init.d/mysql
+
+修改mysql內容
+#sudo vi /etc/init.d/mysql
+
+basedir和datadir內容原來是空的,加上路徑
+basedir=/opt/mysql
+datadir=/opt/mysql/data
+
+找到這行
+$bindir/mysqld_safe --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $other_args >/dev/null &
+
+加上my.cnf位置
+$bindir/mysqld_safe --defaults-file=/opt/mysql/my.cnf --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $other_args >/dev/null &
+
+
+
+執行mysql 8
+#sudo /etc/init.d/mysql
+
+#ln -s /opt/mysql/data/mysql.sock /tmp/mysql.sock
+
+#/opt/mysql/bin/mysql -uroot -P 3307
+
+進去後就把root新增密碼
+
+
+
+
+
 
 
