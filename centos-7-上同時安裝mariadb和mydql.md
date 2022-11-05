@@ -8,6 +8,7 @@ centos7 安裝mariadb 簡單帶過
 #sudo yum install mariadb mariadb-server
 #mysql_secure_installation
 
-===========================================================================
 底下是接著安裝mysql8的過程
+===================================================
+
 
