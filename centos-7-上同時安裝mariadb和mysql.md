@@ -88,7 +88,7 @@ $bindir/mysqld_safe --datadir="$datadir" --pid-file="$mysqld_pid_file_path" $oth
 
 執行mysql 8
 
->#sudo /etc/init.d/mysql
+>#sudo /etc/init.d/mysql start
 
 >#ln -s /opt/mysql/data/mysql.sock /tmp/mysql.sock
 
